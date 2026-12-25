@@ -1,0 +1,50 @@
+{
+ "name": {
+  "message": "YANTS – Screenshot per Rechtsklick"
+ },
+ "description": {
+  "message": "Yet Another Nifty Tiny Screenshotter: Rechtsklick, Bereich wählen, kopieren oder speichern. Alles bleibt auf deinem Rechner."
+ },
+ "menu": {
+  "message": "Bildschirmfoto aufnehmen"
+ },
+ "hint": {
+  "message": "Zum Auswählen auf einen Bereich klicken oder selbst einen aufziehen. Esc bricht ab."
+ },
+ "full": {
+  "message": "Ganze Seite"
+ },
+ "visible": {
+  "message": "Sichtbarer Bereich"
+ },
+ "cancel": {
+  "message": "Abbrechen"
+ },
+ "copy": {
+  "message": "Kopieren"
+ },
+ "download": {
+  "message": "Herunterladen"
+ },
+ "retry": {
+  "message": "Nochmal"
+ },
+ "saved": {
+  "message": "Gespeichert"
+ },
+ "copied": {
+  "message": "Kopiert"
+ },
+ "failed": {
+  "message": "Das hat nicht geklappt"
+ },
+ "copyInsecure": {
+  "message": "Kopieren geht nur auf HTTPS-Seiten, Herunterladen klappt trotzdem"
+ },
+ "truncated": {
+  "message": "Seite ist zu lang, das Bild ist unten abgeschnitten"
+ },
+ "file": {
+  "message": "Bildschirmfoto"
+ }
+}

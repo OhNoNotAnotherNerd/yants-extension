@@ -1,0 +1,50 @@
+{
+ "name": {
+  "message": "YANTS – Right-Click Screenshot"
+ },
+ "description": {
+  "message": "Yet Another Nifty Tiny Screenshotter: right-click, pick an area, copy or save it. Everything stays on your computer."
+ },
+ "menu": {
+  "message": "Take Screenshot"
+ },
+ "hint": {
+  "message": "Click an area to select it, or drag your own. Press Esc to cancel."
+ },
+ "full": {
+  "message": "Full page"
+ },
+ "visible": {
+  "message": "Visible area"
+ },
+ "cancel": {
+  "message": "Cancel"
+ },
+ "copy": {
+  "message": "Copy"
+ },
+ "download": {
+  "message": "Download"
+ },
+ "retry": {
+  "message": "Retry"
+ },
+ "saved": {
+  "message": "Saved"
+ },
+ "copied": {
+  "message": "Copied"
+ },
+ "failed": {
+  "message": "That did not work"
+ },
+ "copyInsecure": {
+  "message": "Copying only works on HTTPS pages, but Download still works"
+ },
+ "truncated": {
+  "message": "Page is too long, the image is cut off at the bottom"
+ },
+ "file": {
+  "message": "Screenshot"
+ }
+}
