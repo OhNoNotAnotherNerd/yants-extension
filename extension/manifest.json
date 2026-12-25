@@ -2,11 +2,12 @@
   "manifest_version": 3,
   "name": "__MSG_name__",
   "short_name": "YANTS",
-  "version": "1.0",
+  "version": "1.1",
   "description": "__MSG_description__",
   "default_locale": "en",
   "permissions": ["contextMenus", "activeTab", "scripting", "downloads", "clipboardWrite"],
   "background": { "service_worker": "background.js" },
+  "web_accessible_resources": [{ "resources": ["copy.html"], "matches": ["http://*/*"], "use_dynamic_url": true }],
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "action": { "default_title": "YANTS", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
   "commands": {

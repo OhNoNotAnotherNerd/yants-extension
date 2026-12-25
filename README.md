@@ -28,7 +28,6 @@ Dann `chrome://extensions` öffnen, Entwicklermodus an, „Entpackte Erweiterung
 ## Was es nicht kann
 
 - Chrome-eigene Seiten und den Web Store, die sperrt Google.
-- Kopieren auf Seiten ohne HTTPS. Speichern geht.
 - Boxen mit eigenem Scrollbalken komplett aufnehmen. Drauf ist, was man sieht.
 - Zaubern: Für die ganze Seite wird gescrollt und zusammengeklebt, und Chrome erlaubt nur zwei Aufnahmen pro Sekunde. Lange Seiten dauern.
 

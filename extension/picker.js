@@ -354,12 +354,36 @@
     return canvas;
   };
 
+  const dataUrl = (blob) => new Promise((ok, no) => {
+    const f = new FileReader();
+    f.onload = () => ok(f.result);
+    f.onerror = () => no(f.error);
+    f.readAsDataURL(blob);
+  });
+  // Seiten ohne HTTPS: über einen Rahmen der Erweiterung kopieren
+  const copyInFrame = (url) => new Promise((ok, no) => {
+    const frame = document.createElement("iframe");
+    const end = (fn, v) => { clearTimeout(timer); chrome.runtime.onMessage.removeListener(hear); frame.remove(); fn(v); };
+    const hear = (msg, sender, reply) => {
+      if (sender.id !== chrome.runtime.id) return;
+      if (msg.type === "copy-ready") reply(url);
+      else if (msg.type === "copy-done") msg.ok ? end(ok) : end(no, new Error(msg.error));
+    };
+    const timer = setTimeout(() => end(no, new Error("copy timeout")), 5000);
+    chrome.runtime.onMessage.addListener(hear);
+    frame.allow = "clipboard-write *";
+    frame.style.cssText = "position:absolute;width:1px;height:1px;border:0;opacity:0";
+    frame.src = chrome.runtime.getURL("copy.html");
+    root.append(frame);
+    frame.focus();
+  });
+
   const store = async (kind, canvas) => {
     const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
     if (!blob) throw new Error("empty image");
     if (kind === "copy") {
-      if (!navigator.clipboard) return t("copyInsecure");
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      if (navigator.clipboard) await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      else await copyInFrame(await dataUrl(blob));
       return t("copied");
     }
     const d = new Date(), p = (n) => String(n).padStart(2, "0");
@@ -367,12 +391,7 @@
     const title = document.title.replace(/[^\p{L}\p{N} _-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim();
     const filename = `${t("file")} ${stamp} ${title}`.trim() + ".png";
     if (blob.size < 40e6) {
-      const url = await new Promise((ok, no) => {
-        const f = new FileReader();
-        f.onload = () => ok(f.result); f.onerror = () => no(f.error);
-        f.readAsDataURL(blob);
-      });
-      await ask({ type: "download", url, filename });
+      await ask({ type: "download", url: await dataUrl(blob), filename });
     } else { // zu groß für Chromes Nachrichtenkanal
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = filename; a.click();
@@ -394,7 +413,7 @@
     } catch (e) {
       console.warn("YANTS:", e);
       close();
-      toast(t("failed"));
+      toast(t(kind === "copy" && !navigator.clipboard ? "copyInsecure" : "failed"));
     }
   };
 
